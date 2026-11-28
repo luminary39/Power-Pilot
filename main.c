@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <string.h>
 
 #define MAX 20
 #define SLABS 6
@@ -160,7 +159,7 @@ void saveReport() {
 int main() {
     int choice;
     do {
-        printf("\n--- POWERPILOT ---\n");
+        printf("\n====|| POWERPILOT ||====\n");
 
         printf("1. Add Appliance\n");
         printf("2. View Appliance\n");
@@ -180,8 +179,14 @@ int main() {
         else if (choice == 3) setBudget();
         else if (choice == 4) editTariff();
         else if (choice == 5) {
-            if (count == 0) printf("Add appliances first.\n");
-            else report(stdout);
+            if (count == 0)
+            {
+                printf("Add Appliances First.\n");
+            }
+            else
+            {
+                report(stdout); // this will show report on terminal
+            }
         }
         else if (choice == 6) loadDemo();
         else if (choice == 7) saveReport();
