@@ -11,37 +11,70 @@ struct Appliance {
 };
 
 struct Appliance list[MAX];
-int count = 0;
-float budget = 300;   // monthly budget in kWh
+int count = 0;               // appliance counter global variable
+float budget = 300;         // monthly budget in kWh
 
-// Tariff slabs (editable)
+// Tariff slabs (editable - based on gov data I collected)
 float limits[SLABS] = {75, 200, 300, 400, 600, 1000000};
 float rates[SLABS]  = {5.26, 7.20, 7.59, 8.02, 12.67, 14.61};
 
 // ---------- calculations ----------
-float dailyKwh(int i)   { return list[i].watts * list[i].hours / 1000; }
-float monthlyKwh(int i) { return 30 * dailyKwh(i); }
+float dailyKwh(int i)
+    {
+        return list[i].watts * list[i].hours / 1000;
+    }
+float monthlyKwh(int i)
+    {
+        return 30 * dailyKwh(i);
+    }
 
 float totalMonthly() {
     float sum = 0;
-    for (int i = 0; i < count; i++) sum += monthlyKwh(i);
+    for (int i = 0; i < count; i++)
+    {
+        sum += monthlyKwh(i);
+    }
     return sum;
 }
 
 float calcBill(float kwh) {
-    float bill = 0, prev = 0;
+    float bill = 0;
+    float previousLimit = 0;
+
     for (int i = 0; i < SLABS; i++) {
-        if (kwh <= prev) break;
-        float upto = kwh < limits[i] ? kwh : limits[i];
-        bill += (upto - prev) * rates[i];
-        prev = limits[i];
+
+        // Stop if all electricity has already been charged
+        if (kwh <= previousLimit) {
+            break;
+        }
+
+        float currentLimit;
+
+        // Find where this slab should stop
+        if (kwh < limits[i]) {
+            currentLimit = kwh;
+        } else {
+            currentLimit = limits[i];
+        }
+
+        // Calculate cost for this slab and add it to the total bill
+        bill = bill + (currentLimit - previousLimit) * rates[i];
+
+        // Prepare for the next slab
+        previousLimit = limits[i];
     }
+
     return bill;
 }
 
 // ---------- menu actions ----------
 void addAppliance() {
-    if (count >= MAX) { printf("List is full!\n"); return; }
+    if (count >= MAX)
+    {
+        printf("List is full!\n");
+        return;
+    }
+
     printf("Name: ");
     scanf(" %29[^\n]", list[count].name);
     printf("Power (watts): ");
@@ -62,19 +95,23 @@ void loadDemo() {
         {"Computer",     200,  5, 0}
     };
     count = 0;
-    for (int i = 0; i < 4; i++)
-    list[count++] = demo[i];
+    for (int i = 0; i < 4; i++){
+    list[count] = demo[i];
+    count++;}
     printf("Demo appliances loaded.\n");
 }
 
 void showAppliances() {
-    if (count == 0) { printf("No appliances yet.\n"); return; }
+    if (count == 0){
+        printf("No appliances yet.\n");
+        return;
+    }
     printf("\n%-15s %6s %6s %9s %9s\n",
            "Appliance", "Watts", "Hours", "Daily kWh", "Month kWh");
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < count; i++){
         printf("%-15s %6.0f %6.1f %9.2f %9.2f\n",
-               list[i].name, list[i].watts, list[i].hours,
-               dailyKwh(i), monthlyKwh(i));
+               list[i].name, list[i].watts, list[i].hours, dailyKwh(i), monthlyKwh(i));
+    }
 }
 
 void setBudget() {
