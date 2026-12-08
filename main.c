@@ -119,16 +119,6 @@ void setBudget() {
     scanf("%f", &budget);
 }
 
-void editTariff() {
-    for (int i = 0; i < SLABS - 1; i++) {
-        printf("Slab %d upper limit (kWh): ", i + 1);
-        scanf("%f", &limits[i]);
-        printf("Slab %d rate per kWh: ", i + 1);
-        scanf("%f", &rates[i]);
-    }
-    printf("Last slab (above %.0f kWh) rate: ", limits[SLABS - 2]);
-    scanf("%f", &rates[SLABS - 1]);
-}
 
 // Prints the report to any output: screen (stdout) or a file
 void report(FILE *out) {
@@ -195,18 +185,17 @@ void saveReport() {
 // ---------- main ----------
 int main() {
     int choice;
+
     do {
         printf("\n====|| POWERPILOT ||====\n");
 
         printf("1. Add Appliance\n");
         printf("2. View Appliance\n");
         printf("3. Set Monthly Budget\n");
-        printf("4. Edit Tariff Slabs\n");
-        printf("5. Show Report\n");
-        printf("6. Load Demo Data\n");
-        printf("7. Save Report To .txt File\n");
+        printf("4. Show Report\n");
+        printf("5. Load Demo Data\n");
+        printf("6. Save Report To .txt File\n");
         printf("0. Exit.\n\n");
-
 
         printf("Choice: ");
         scanf("%d", &choice);
@@ -214,19 +203,18 @@ int main() {
         if      (choice == 1) addAppliance();
         else if (choice == 2) showAppliances();
         else if (choice == 3) setBudget();
-        else if (choice == 4) editTariff();
-        else if (choice == 5) {
-            if (count == 0)
-            {
+
+        else if (choice == 4) {
+            if (count == 0) {
                 printf("Add Appliances First.\n");
-            }
-            else
-            {
-                report(stdout); // this will show report on terminal
+            } else {
+                report(stdout);
             }
         }
-        else if (choice == 6) loadDemo();
-        else if (choice == 7) saveReport();
+
+        else if (choice == 5) loadDemo();
+        else if (choice == 6) saveReport();
+
     } while (choice != 0);
 
     printf("Goodbye!\n");
