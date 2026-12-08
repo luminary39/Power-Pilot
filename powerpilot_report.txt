@@ -1,6 +1,19 @@
 
 ===== POWERPILOT REPORT =====
-Projected consumption: 114.0 kWh
-Monthly target:        100.0 kWh
-Excess consumption:    14.0 kWh
-Reduce your usage to meet the target.
+Projected consumption: 116.9 kWh
+Monthly target:        300.0 kWh
+Within budget by:      183.1 kWh
+Estimated bill:        814.97
+
+COST PER APPLIANCE:
+Refrigerator       45.0 kWh    304.01
+Fan                27.0 kWh    183.31
+Television         13.8 kWh    106.19
+Computer           31.1 kWh    221.46
+
+TOP CONSUMERS:
+1. Refrigerator (45.0 kWh)
+2. Computer (31.1 kWh)
+3. Fan (27.0 kWh)
+
+You are within budget. Keep it up!
