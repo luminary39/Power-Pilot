@@ -14,7 +14,7 @@ struct Appliance list[MAX];
 int count = 0;               // appliance counter global variable
 float budget = 300;         // monthly budget in kWh
 
-// Tariff slabs (editable - based on gov data I collected)
+// Tariff slabs (non-editable - based on gov data I collected)
 float limits[SLABS] = {75, 200, 300, 400, 600, 1000000};
 float rates[SLABS]  = {5.26, 7.20, 7.59, 8.02, 12.67, 14.61};
 
@@ -128,8 +128,12 @@ void report(FILE *out) {
     fprintf(out, "\n===== POWERPILOT REPORT =====\n");
     fprintf(out, "Projected consumption: %.1f kWh\n", total);
     fprintf(out, "Monthly target:        %.1f kWh\n", budget);
-    if (excess > 0) fprintf(out, "Excess consumption:    %.1f kWh\n", excess);
-    else            fprintf(out, "Within budget by:      %.1f kWh\n", -excess);
+    if (excess > 0){
+        fprintf(out, "Excess consumption:    %.1f kWh\n", excess);
+    }
+    else{
+        fprintf(out, "Within budget by:      %.1f kWh\n", -excess);
+    }
     fprintf(out, "Estimated bill:        %.2f\n", calcBill(total));
 
     // sort appliance indexes by monthly use (highest first)
@@ -170,7 +174,10 @@ void report(FILE *out) {
 }
 
 void saveReport() {
-    if (count == 0) { printf("Add appliances first.\n"); return; }
+    if (count == 0) {
+        printf("Add appliances first.\n");
+        return;
+    }
 
     FILE *fp = fopen("powerpilot_report.txt", "w");
     if (fp == NULL) {
